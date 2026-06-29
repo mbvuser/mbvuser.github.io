@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mbvnews.net — Независимый новостной портал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100dvh;
+      padding: clamp(28px, 6vh, 56px) clamp(20px, 5vw, 40px) calc(clamp(16px, 3vh, 28px) + env(safe-area-inset-bottom));
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.8vh, 18px);
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Special Elite', 'Courier Prime', 'Courier New', Courier, monospace;
+      font-weight: 700;
+      font-size: clamp(2rem, 8.5vw, 4rem);
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    .tagline {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(0.92rem, 3.8vw, 1.18rem);
+      line-height: 1.65;
+      color: #c8c8c8;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── QR CARD ── */
+    .qr-link {
+      display: block;
+      text-decoration: none;
+      width: 100%;
+      max-width: clamp(220px, 72vw, 340px);
+      flex-shrink: 1;
+    }
+
+    .qr-card {
+      background: #fcfaf2;
+      border-radius: clamp(20px, 5vw, 32px);
+      padding: clamp(18px, 4vh, 32px) clamp(18px, 4vw, 32px) clamp(14px, 3vh, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vh, 18px);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .qr-link:active .qr-card,
+    .qr-link:hover .qr-card {
+      transform: scale(0.97);
+      opacity: 0.92;
+    }
+
+    .qr-image {
+      width: 100%;
+      max-width: clamp(150px, 55vw, 260px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-radius: 8px;
+      /* Placeholder styling for when qr-code.png is absent */
+      background: #e8e4d8;
+      object-fit: contain;
+    }
+
+    /* Fallback placeholder shown if image fails */
+    .qr-image-placeholder {
+      width: 100%;
+      max-width: clamp(150px, 55vw, 260px);
+      aspect-ratio: 1 / 1;
+      background: #e8e4d8;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-handle {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-wrap {
+      width: 100%;
+      max-width: clamp(200px, 65vw, 308px);
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: clamp(12px, 2vh, 16px) clamp(20px, 4vw, 32px);
+      background: #24A1DE;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 24px rgba(36, 161, 222, 0.25);
+    }
+
+    .cta-btn:hover {
+      background: #1e8ec4;
+      box-shadow: 0 6px 28px rgba(36, 161, 222, 0.35);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.96);
+      background: #1a7faf;
+      box-shadow: 0 2px 12px rgba(36, 161, 222, 0.2);
+    }
+
+    .tg-icon {
+      flex-shrink: 0;
+      width: clamp(18px, 4vw, 22px);
+      height: clamp(18px, 4vw, 22px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+    }
+
+    .footer-text {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(0.82rem, 3vw, 0.95rem);
+      color: #c8c8c8;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-email {
+      color: #c8c8c8;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-email:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <span class="logo">mbvnews.net</span>
+    <p class="tagline">
+      Независимый новостной портал.<br>
+      Коротко. Быстро. В Telegram.
+    </p>
+  </header>
+
+  <!-- QR CARD -->
+  <a class="qr-link" href="https://t.me/mbvnewsnet" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал @mbvnewsnet">
+    <div class="qr-card">
+      <img
+        class="qr-image"
+        src="qr-code.png"
+        alt="QR-код Telegram-канала @mbvnewsnet"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      >
+      <!-- Placeholder SVG shown if qr-code.png is missing -->
+      <div class="qr-image-placeholder" style="display:none;" aria-hidden="true">
+        <svg width="60%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="35" height="35" rx="4" stroke="#333" stroke-width="6" fill="none"/>
+          <rect x="16" y="16" width="13" height="13" fill="#333"/>
+          <rect x="60" y="5" width="35" height="35" rx="4" stroke="#333" stroke-width="6" fill="none"/>
+          <rect x="71" y="16" width="13" height="13" fill="#333"/>
+          <rect x="5" y="60" width="35" height="35" rx="4" stroke="#333" stroke-width="6" fill="none"/>
+          <rect x="16" y="71" width="13" height="13" fill="#333"/>
+          <rect x="60" y="60" width="6" height="6" fill="#333"/>
+          <rect x="70" y="60" width="6" height="6" fill="#333"/>
+          <rect x="80" y="60" width="15" height="6" fill="#333"/>
+          <rect x="60" y="70" width="15" height="6" fill="#333"/>
+          <rect x="79" y="70" width="6" height="6" fill="#333"/>
+          <rect x="60" y="80" width="6" height="15" fill="#333"/>
+          <rect x="70" y="84" width="25" height="6" fill="#333"/>
+          <!-- Telegram icon center -->
+          <circle cx="50" cy="50" r="10" fill="#24A1DE"/>
+          <path d="M44 50.5l3.5 3.5 8.5-8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <span class="qr-handle">@mbvnewsnet</span>
+    </div>
+  </a>
+
+  <!-- CTA BUTTON -->
+  <div class="cta-wrap">
+    <a class="cta-btn" href="https://t.me/mbvnewsnet" target="_blank" rel="noopener noreferrer">
+      <!-- Telegram paper-plane SVG icon -->
+      <svg class="tg-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 2L11 13" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Открыть канал
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-text">
+      Сотрудничество:&nbsp;<a class="footer-email" href="mailto:ads@mbvnews.net">ads@mbvnews.net</a>
+    </p>
+  </footer>
+
+</body>
+</html>
