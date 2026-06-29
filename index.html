@@ -95,7 +95,7 @@
       aspect-ratio: 1 / 1;
       display: block;
       border-radius: 8px;
-      /* Placeholder styling for when qr-code.png is absent */
+      /* Placeholder styling for when qr-code.JPEG is absent */
       background: #e8e4d8;
       object-fit: contain;
     }
@@ -201,11 +201,11 @@
     <div class="qr-card">
       <img
         class="qr-image"
-        src="qr-code.png"
+        src="qr-code.JPEG"
         alt="QR-код Telegram-канала @mbvnewsnet"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
       >
-      <!-- Placeholder SVG shown if qr-code.png is missing -->
+      <!-- Placeholder SVG shown if qr-code.JPEG is missing -->
       <div class="qr-image-placeholder" style="display:none;" aria-hidden="true">
         <svg width="60%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="5" y="5" width="35" height="35" rx="4" stroke="#333" stroke-width="6" fill="none"/>
